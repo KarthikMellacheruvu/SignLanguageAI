@@ -23,6 +23,26 @@ eventually speech.
 I'm starting with individual hand signs and plan to gradually
 explore more complex movements as I improve the system.
 
+### Real-Time Hand Landmark Detection
+
+I have implemented real-time hand detection using MediaPipe
+and OpenCV. The program can detect two hands simultaneously
+and visualize 21 landmarks per hand.
+
+![Hand Detection](assets/screenshots/hand_detection.png)
+
+### Development Checklist
+
+- [x] Real-time webcam capture
+- [x] Hand detection
+- [x] Two-hand detection
+- [x] Landmark coordinate extraction
+- [x] Landmark visualization
+- [ ] Hand skeleton visualization
+- [ ] Training dataset collection
+- [ ] Machine learning classification
+- [ ] Real-time ASL recognition
+
 # How can it be used?
 
 One potential application of this project is helping students
@@ -85,6 +105,9 @@ my technical decisions.
 I also want to keep track of what doesn't work, since
 understanding why an approach fails is something I consider
 an important part of learning computer science.
+
+[View my development journal](docs/development-log.md)
+
 
 ## Learning Resources and AI Assistance
 

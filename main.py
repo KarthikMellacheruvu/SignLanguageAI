@@ -1,5 +1,16 @@
 import cv2
+import mediapipe as mp
 
+max_hands = 2
+min_confidence = 0.5
+
+base_options = mp.tasks.BaseOptions(model_asset_path = "hand_landmarker.task")
+options = mp.tasks.vision.HandLandmarkerOptions(
+    base_options = base_options,
+    num_hands = max_hands,
+    min_hand_detection_confidence = min_confidence
+)
+detector = mp.tasks.vision.HandLandmarker.create_from_options(options)
 # Access the default webcam
 camera = cv2.VideoCapture(0)
 
@@ -18,6 +29,25 @@ while True:
 
     # Mirror the image
     frame = cv2.flip(frame, 1)
+    height, width, channels = frame.shape
+    rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+    mp_image = mp.Image(
+        image_format = mp.ImageFormat.SRGB,
+        data = 	rgb_frame
+    )
+    result = detector.detect(mp_image)
+    if result.hand_landmarks:
+        for hand in result.hand_landmarks:
+            for landmark in hand:
+                x = int(landmark.x * width)
+                y = int(landmark.y * height)
+                cv2.circle(
+                    img = frame,
+                    center = (x, y),
+                    radius = 5,
+                    color = (0, 255, 0),
+                    thickness = -1
+                )
 
     # Display the live video
     cv2.imshow("SignLanguageAI", frame)
