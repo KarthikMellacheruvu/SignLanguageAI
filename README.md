@@ -1,0 +1,101 @@
+# SignLanguageAI
+
+I started this project because I wanted to explore how computers,
+and more specifically artificial intelligence, can interpret human
+movements and understand what people are communicating.
+
+This curiosity led me to explore whether I could build and train
+my own AI model to recognize sign language.
+
+I wanted to build something that would challenge my programming
+abilities while exploring a real-world accessibility problem.
+I was also curious about what happens behind the scenes when
+an AI model learns to recognize something and whether I could
+train one myself.
+
+## What I'm Building
+
+SignLanguageAI is a computer vision and machine learning project
+that aims to recognize American Sign Language (ASL) signs
+through a webcam and convert them into readable text and
+eventually speech.
+
+I'm starting with individual hand signs and plan to gradually
+explore more complex movements as I improve the system.
+
+# How can it be used?
+
+One potential application of this project is helping students
+practice ASL independently by providing real-time feedback
+on the signs they perform.
+
+I also want to explore how this technology could be incorporated
+into classrooms as an interactive learning tool for students
+who are beginning to learn ASL.
+
+# My Initiative and Ambition
+
+I have taken Java courses and I am intermediate when it comes to Java coding, but I wanted to
+challenge myself and do this project in Python. I do have limited experience when it comes to 
+Python and machine learning.
+
+## Technologies I Am Using
+
+| Technology | Purpose |
+|------------|---------|
+| Python | Primary programming language |
+| OpenCV | Real-time webcam processing |
+| MediaPipe | Hand and finger landmark detection |
+| NumPy | Numerical data processing |
+| Scikit-learn | Model training and evaluation |
+
+
+
+## Measuring Success
+
+I want to evaluate this project based on more than whether
+it works on my own computer. My goal is to understand how
+reliable the system is under different real-world conditions.
+
+I plan to evaluate the system using the following metrics:
+
+- Recognition accuracy across different signs
+- Prediction speed and latency
+- Performance under different lighting conditions
+- Accuracy when tested by unfamiliar users
+- Performance across different camera angles
+
+
+## Limitations
+
+ASL is a complete language that involves facial expressions,
+body movements, spatial positioning, and its own grammar.
+
+The initial version of this project will focus on recognizing
+a limited set of isolated signs. In the future, I want to explore dynamic sign recognition,
+facial expressions, and the challenges involved in translating
+continuous ASL into English.
+
+## Development Journal
+
+Throughout this project, I'll document the challenges I face,
+the approaches I experiment with, and the reasoning behind
+my technical decisions.
+
+I also want to keep track of what doesn't work, since
+understanding why an approach fails is something I consider
+an important part of learning computer science.
+
+## Learning Resources and AI Assistance
+
+I'm using technical documentation, online learning resources,
+and AI-assisted guidance to learn unfamiliar concepts,
+troubleshoot errors, and develop this project.
+
+My goal is to understand the code I implement, experiment
+with different solutions, and develop the skills to build
+similar systems independently.
+
+## Author
+
+Karthik Mellacheruvu
