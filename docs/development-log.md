@@ -268,3 +268,50 @@ While reorganizing my code, I accidentally duplicated some
 variables and function calls. I also had to determine which
 variables belonged inside functions and which needed to
 remain accessible throughout the program.
+
+
+---
+
+### Milestone 7 — Performance Benchmarking
+
+#### Why I Conducted This Experiment
+
+I wanted to determine how detecting additional hands
+affected the performance of my application before introducing
+my own machine learning model.
+
+### Hypothesis
+
+#### Hypothesis
+
+I expected the application's FPS to decrease noticeably
+as more hands entered the frame because the program would
+need to process additional landmarks and connections.
+
+I was disproved by this as the results show near equal frames per second.
+
+#### How I did it
+
+I recorded the time between consecutive frames using
+Python's time module and calculated performance statistics
+under three different conditions.
+
+#### Results
+
+| Condition | Average FPS | Average Frame Time |
+|-----------|-------------|-------------------|
+| No hands | 29.96 | 33.38 ms |
+| One hand | 29.88 | 33.47 ms |
+| Two hands | 29.78 | 33.58 ms |
+
+
+
+#### Observations
+
+I initially estimated that the program was running at
+approximately 60 FPS without hands. However, collecting
+actual measurements revealed that the average was closer
+to 30 FPS.
+
+This experiment was necessary for me to understand how this delay 
+could potentially affect the computer's ability to read the hand signs.

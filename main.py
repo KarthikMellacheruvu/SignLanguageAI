@@ -67,6 +67,8 @@ def main():
     max_hands = 2
     min_confidence = 0.5
     previous_time = 0
+    fps_history = []
+    frame_times = []
 
     base_options = mp.tasks.BaseOptions(model_asset_path = "hand_landmarker.task")
     options = mp.tasks.vision.HandLandmarkerOptions(
@@ -114,6 +116,9 @@ def main():
         display_frame = cv2.flip(frame, 1)
         current_time = time.perf_counter()
         fps = calculate_fps(current_time, previous_time)
+        if fps > 0:
+            fps_history.append(fps)
+            frame_times.append((current_time - previous_time)*1000)
         previous_time = current_time
         fps_text = f"FPS: {int(fps)}"
         cv2.putText(
@@ -134,6 +139,19 @@ def main():
         # Press Q to exit
         if cv2.waitKey(1) & 0xFF == ord("q"):
             break
+    # Calculate performance statistics
+    if frame_times:
+        average_frame_time = sum(frame_times) / len(frame_times)
+        average_fps = 1000 / average_frame_time
+        minimum_fps = min(fps_history)
+        maximum_fps = max(fps_history)
+        print("\n--- Performance Summary ---")
+        print(f"Average FPS: {average_fps:.2f}")
+        print(f"Minimum FPS: {minimum_fps:.2f}")
+        print(f"Maximum FPS: {maximum_fps:.2f}")
+        print(f"Average Frame Time: {average_frame_time:.2f} ms")
+        print(f"Total Measurements: {len(frame_times)}")
+
 
     # Release resources
     camera.release()
