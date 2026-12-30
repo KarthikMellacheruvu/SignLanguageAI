@@ -96,7 +96,7 @@ its frames per second.
 
 ![Hand Skeleton](../assets/screenshots/hand_skeleton.png)
 
-### Milestone 3 —  Debugging Reversed Hand Classification
+### Milestone #3 —  Debugging Reversed Hand Classification
 
 #### The Problem
 
@@ -146,3 +146,46 @@ model's predictions.
 I also learned that a high confidence score does not necessarily
 mean a prediction is correct.
 
+---
+
+## December 30, 2026
+
+### Milestone 4 — Real-Time Hand Identification and Labeling
+
+#### What I Built
+
+I implemented a feature that identifies whether a detected
+hand is the left or right hand and displays the corresponding
+label above it in real time.
+
+The labels also follow the hand wherever it moves.
+
+#### What I Learned
+
+I learned how to use Python's enumerate() function to access
+both the index and the element of a list during each iteration.
+
+I also learned how to use OpenCV's putText() function to
+display text directly onto video frames.
+
+#### Challenges I Encountered
+
+I mistakenly placed the label calculations inside the connection
+loop, which caused the same label to be stored 21 times
+per hand instead of once.
+
+#### How I Solved Them
+
+With AI-assisted guidance, I corrected the indentation and
+separated the label calculations from the connection loop.
+
+I also drew the text after mirroring the webcam frame so
+that the labels would remain readable.
+
+#### What I Want to Improve
+
+My next goal is to measure the application's real-time
+performance by implementing a frames per second counter.
+
+I also really want to get better at indentation, as that seems
+to be my most common mistake for which I need guidance to fix.

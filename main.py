@@ -45,11 +45,12 @@ while True:
         data = 	rgb_frame
     )
     result = detector.detect(mp_image)
-    if result.handedness:
-        print(result.handedness[0][0].category_name)
+    labels = []
+
     if result.hand_landmarks:
-        for hand in result.hand_landmarks:
+        for i, hand in enumerate(result.hand_landmarks):
             points = []
+            label = result.handedness[i][0].category_name
 
             for landmark in hand:
                 x = int(landmark.x * width)
@@ -67,8 +68,34 @@ while True:
             for start, end in connections:
                 cv2.line(frame, points[start], points[end], (255, 255, 255), 2)
 
+
+            label_x = width - 1 - max(point[0] for point in points)
+            label_y = min(point[1] for point in points) - 15
+
+            label_x = max(0, min(label_x, width - 80))
+            label_y = max(25, label_y)
+
+            labels.append((label, label_x, label_y))
+
     # Display the live video
-    cv2.imshow("SignLanguageAI", cv2.flip(frame, 1))
+    # Mirror the webcam
+    display_frame = cv2.flip(frame, 1)
+
+    # Draw hand labels
+    for label, label_x, label_y in labels:
+        cv2.putText(
+            display_frame,
+            label,
+            (label_x, label_y),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.8,
+            (0, 255, 0),
+            2,
+            cv2.LINE_AA
+        )
+
+    # Display the live video
+    cv2.imshow("SignLanguageAI", display_frame)
 
     # Press Q to exit
     if cv2.waitKey(1) & 0xFF == ord("q"):

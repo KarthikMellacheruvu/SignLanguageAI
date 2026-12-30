@@ -43,6 +43,15 @@ each connection and draw the corresponding line.
 
 ![Hand Skeleton](assets/screenshots/hand_skeleton.png)
 
+### Real-Time Hand Identification
+
+
+The application can now distinguish between left and right
+hands simultaneously and display dynamic labels that follow
+each hand's position.
+
+![Hand Identification](assets/screenshots/hand_labels.png)
+
 ### Development Checklist
 
 - [x] Real-time webcam capture
