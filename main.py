@@ -37,7 +37,7 @@ while True:
         break
 
     # Mirror the image
-    frame = cv2.flip(frame, 1)
+    # frame = cv2.flip(frame, 1)
     height, width, channels = frame.shape
     rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
     mp_image = mp.Image(
@@ -45,6 +45,7 @@ while True:
         data = 	rgb_frame
     )
     result = detector.detect(mp_image)
+    print(result.handedness)
     if result.hand_landmarks:
         for hand in result.hand_landmarks:
             points = []
@@ -66,7 +67,7 @@ while True:
                 cv2.line(frame, points[start], points[end], (255, 255, 255), 2)
 
     # Display the live video
-    cv2.imshow("SignLanguageAI", frame)
+    cv2.imshow("SignLanguageAI", cv2.flip(frame, 1))
 
     # Press Q to exit
     if cv2.waitKey(1) & 0xFF == ord("q"):
