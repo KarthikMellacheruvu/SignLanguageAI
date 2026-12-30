@@ -1,9 +1,9 @@
 # Development Journal
 
-## December 29, 2026 
+## December 29, 2026 ---
 
 
-### Milestone #1 ----- Real-Time Hand Landmark Detection
+### Milestone #1 —  Real-Time Hand Landmark Detection
 
 
 #### What I Built
@@ -45,7 +45,7 @@ detection as smooth as possible.
 
 
 
-### Milestone #2 ----- Hand Skeleton Visualization
+### Milestone #2 —  Hand Skeleton Visualization
 
 After successfully detecting 21 individual landmarks on each
 hand, I wanted to connect those points to create a skeleton-like
@@ -96,7 +96,7 @@ its frames per second.
 
 ![Hand Skeleton](../assets/screenshots/hand_skeleton.png)
 
-### Milestone 3 ----- Debugging Reversed Hand Classification
+### Milestone 3 —  Debugging Reversed Hand Classification
 
 #### The Problem
 
