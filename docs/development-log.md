@@ -190,7 +190,7 @@ performance by implementing a frames per second counter.
 I also really want to get better at indentation, as that seems
 to be my most common mistake for which I need guidance to fix.
 
-![Hand Identification](assets/screenshots/hand_labels.png)
+![Hand Identification](../assets/screenshots/hand_labels.png)
 
 ---
 
