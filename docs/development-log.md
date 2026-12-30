@@ -1,6 +1,6 @@
 # Development Journal
 
-## December 29, 2026 ---
+## December 29, 2026 
 
 
 ### Milestone #1 —  Real-Time Hand Landmark Detection
