@@ -38,3 +38,71 @@ concepts I was already familiar with in a different language.
 
 I want to improve the camera tracking ability, because so far, the camera works but it flickers, and I want to keep the 
 detection as smooth as possible.
+
+
+## December 29, 2026 — Hand Skeleton Visualization
+
+### What I Built
+
+After successfully detecting 21 individual landmarks on each
+hand, I wanted to connect those points to create a skeleton-like
+representation of my hands.
+
+I implemented a system that stores the coordinates of each
+landmark and draws 21 connections per hand in real time.
+
+### What I Learned
+
+During this stage, I became more familiar with Python lists,
+tuples, indexing, and nested loops.
+
+I learned how to store two coordinates as a single tuple and
+append that tuple to a list. I also learned about tuple
+unpacking, which allowed me to access two values during
+each iteration of a loop.
+
+One thing I found interesting was how I could draw all 21
+connections using a single loop instead of writing 21
+individual drawing commands.
+
+### Challenges I Encountered
+
+One of my biggest challenges was understanding where to place
+certain lines of code within nested loops.
+
+Initially, I created my list inside the inner loop, which
+would have reset the list every time a new landmark was
+processed.
+
+I also attempted to access coordinates before the program
+had finished collecting them, which could have resulted
+in an error.
+
+Another mistake I made was assuming that every consecutive
+landmark should be connected. I realized that each finger
+has its own sequence of landmarks.
+
+### How I Solved Them
+
+I used AI-assisted guidance to understand how the placement
+of code affects the execution of nested loops and to help
+implement the landmark connection loop.
+
+I began thinking about how many times each section of my
+code should execute. For example, I needed to create one
+list per hand, but append coordinates 21 times per hand.
+
+This helped me better understand the indentation in Python
+and the order in which a program executes instructions.
+
+### What I Want to Improve
+
+My next goal is to distinguish between left and right hands
+and display that information directly on the webcam.
+
+I also want to measure the program's performance by calculating
+its frames per second.
+
+### Result
+
+![Hand Skeleton](../assets/screenshots/hand_skeleton.png)
