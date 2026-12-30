@@ -225,3 +225,46 @@ and observed the results.
 
 This shows that the webcam is smooth enough to read the hand signs
 with the highest delay being around 33 milliseconds at 30 FPS.
+
+---
+
+### Milestone 6 — Code Refactoring and Modular Programming
+
+#### What I Built
+
+I reorganized my program into five separate functions, each
+responsible for a different part of the application.
+
+| Function | Responsibility |
+|----------|---------------|
+| calculate_fps() | Calculate frames per second |
+| detect_hands() | Process images and detect hands |
+| draw_landmarks() | Draw hand landmarks and connections |
+| draw_labels() | Display hand identification labels |
+| main() | Control application execution |
+
+#### Why I Implemented This Feature
+
+As my program became more complex, I noticed that keeping
+all the code inside one large while loop would make future
+development difficult.
+
+I wanted to organize my code before introducing machine
+learning so that I could reuse existing functions without
+having to rewrite them.
+
+#### What I Learned
+
+I learned how to define functions in Python, pass arguments,
+return values, and reuse existing code.
+
+I also learned about variable scope and how the main entry
+point allows me to import functions into other Python files
+without automatically starting the webcam.
+
+#### Challenges I Encountered
+
+While reorganizing my code, I accidentally duplicated some
+variables and function calls. I also had to determine which
+variables belonged inside functions and which needed to
+remain accessible throughout the program.
