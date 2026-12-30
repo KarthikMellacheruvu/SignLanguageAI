@@ -222,3 +222,5 @@ and observed the results.
 | No hands visible | 60 |
 | One hand visible | 30 |
 | Two hands visible | 30 |
+
+This shows that the webcam is smooth enough to read the hand signs, with the highest delay being around 33 milliseconds.
