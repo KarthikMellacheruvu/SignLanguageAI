@@ -33,8 +33,13 @@ and visualize 21 landmarks per hand.
 
 ### Hand Skeleton Visualization
 
-I used tuples, lists, and nested loops to connect the individual green dots, which makes a skeleton like figure on my
-hands. The program now accurately draws connections based on these 21 landmarks (green circles) in real time.
+After successfully detecting individual hand landmarks, I wanted
+to create a more complete visual representation of the hand.
+
+I used lists and tuples to store coordinate pairs and define
+connections between landmarks. Instead of manually writing
+21 separate drawing commands, I used a loop to iterate through
+each connection and draw the corresponding line.
 
 ![Hand Skeleton](assets/screenshots/hand_skeleton.png)
 
