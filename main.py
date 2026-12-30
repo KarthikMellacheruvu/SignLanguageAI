@@ -45,7 +45,8 @@ while True:
         data = 	rgb_frame
     )
     result = detector.detect(mp_image)
-    print(result.handedness)
+    if result.handedness:
+        print(result.handedness[0][0].category_name)
     if result.hand_landmarks:
         for hand in result.hand_landmarks:
             points = []
