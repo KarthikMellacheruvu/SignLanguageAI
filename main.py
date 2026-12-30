@@ -1,8 +1,11 @@
 import cv2
 import mediapipe as mp
+import time
 
 max_hands = 2
 min_confidence = 0.5
+previous_time = 0
+
 
 connections = [
     (0, 1), (1, 2), (2, 3), (3, 4), #Thumb
@@ -80,7 +83,23 @@ while True:
     # Display the live video
     # Mirror the webcam
     display_frame = cv2.flip(frame, 1)
-
+    current_time = time.perf_counter()
+    if previous_time > 0 and current_time > previous_time:
+        fps = 1 / (current_time - previous_time)
+    else:
+        fps = 0
+    previous_time = current_time
+    fps_text = f"FPS: {int(fps)}"
+    cv2.putText(
+        img = display_frame,
+        text = fps_text,
+        org = (10,30),
+        fontFace = cv2.FONT_HERSHEY_SIMPLEX,
+        fontScale = 0.8,
+        color = (0, 255, 255),
+        thickness = 2,
+        lineType = cv2.LINE_AA
+    )
     # Draw hand labels
     for label, label_x, label_y in labels:
         cv2.putText(

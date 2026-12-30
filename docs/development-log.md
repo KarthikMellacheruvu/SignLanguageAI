@@ -191,3 +191,34 @@ I also really want to get better at indentation, as that seems
 to be my most common mistake for which I need guidance to fix.
 
 ![Hand Identification](assets/screenshots/hand_labels.png)
+
+---
+
+### Milestone 5 — Real-Time Performance Monitoring
+
+#### What I Built
+
+I implemented an FPS counter to measure how efficiently
+my application processes webcam frames in real time.
+
+#### Why I Implemented This Feature
+
+I wanted to implement an FPS counter because as my project
+becomes more complex, I need a way to measure how efficiently
+my program processes information in real time.
+
+Since sign language involves movement, especially with letters
+like J and Z, a low frame rate could cause the program to miss
+important finger movements.
+
+
+#### Performance Testing
+
+I tested my application under three different conditions
+and observed the results.
+
+| Condition | Average Observed FPS |
+|-----------|----------------------|
+| No hands visible | 60 |
+| One hand visible | 30 |
+| Two hands visible | 30 |
