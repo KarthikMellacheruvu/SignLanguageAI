@@ -98,7 +98,7 @@ its frames per second.
 
 ### Milestone 3 ----- Debugging Reversed Hand Classification
 
-### The Problem
+#### The Problem
 
 While implementing left and right hand identification, I noticed
 that whenever I raised my right hand, MediaPipe classified it
@@ -108,7 +108,7 @@ Interestingly, the model was making these incorrect predictions
 with high confidence, which made me question whether the issue
 was with the model or how I was processing the webcam footage.
 
-### Investigating the Problem
+#### Investigating the Problem
 
 I suspected that horizontally flipping the webcam image before
 passing it into MediaPipe was affecting its predictions.
@@ -121,7 +121,7 @@ After running the program again, MediaPipe correctly identified
 both hands. However, the webcam displayed my right hand on the
 left side of the screen, making the experience less intuitive.
 
-### How I Solved It
+#### How I Solved It
 
 Instead of flipping the image before hand detection, I allowed
 MediaPipe to analyze the original image and flipped the frame
@@ -129,7 +129,7 @@ only when displaying it.
 
     cv2.imshow("SignLanguageAI", cv2.flip(frame, 1))
 
-### Testing Results
+#### Testing Results
 
 | Configuration | Correct Hand Labels | Mirrored Display |
 |---|---|---|
@@ -137,7 +137,7 @@ only when displaying it.
 | No flipping | Yes | No |
 | Flip after detection | Yes | Yes |
 
-### What I Learned
+#### What I Learned
 
 I learned that the order in which image processing operations
 are performed can significantly affect a machine learning
