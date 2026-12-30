@@ -4,6 +4,15 @@ import mediapipe as mp
 max_hands = 2
 min_confidence = 0.5
 
+connections = [
+    (0, 1), (1, 2), (2, 3), (3, 4), #Thumb
+    (5,6), (6,7), (7,8),            #Index
+    (9,10), (10,11), (11,12),       #Middle
+    (13,14), (14,15), (15,16),      #Ring
+    (17,18), (18,19), (19,20),      #Pinky
+    (0,17), (17,13), (13,9), (9,5), (5,1)
+]
+
 base_options = mp.tasks.BaseOptions(model_asset_path = "hand_landmarker.task")
 options = mp.tasks.vision.HandLandmarkerOptions(
     base_options = base_options,
@@ -38,16 +47,23 @@ while True:
     result = detector.detect(mp_image)
     if result.hand_landmarks:
         for hand in result.hand_landmarks:
+            points = []
+
             for landmark in hand:
                 x = int(landmark.x * width)
                 y = int(landmark.y * height)
+                points.append((x, y))
+
                 cv2.circle(
-                    img = frame,
-                    center = (x, y),
-                    radius = 5,
-                    color = (0, 255, 0),
-                    thickness = -1
+                    img=frame,
+                    center=(x, y),
+                    radius=5,
+                    color=(0, 255, 0),
+                    thickness=-1
                 )
+
+            for start, end in connections:
+                cv2.line(frame, points[start], points[end], (255, 255, 255), 2)
 
     # Display the live video
     cv2.imshow("SignLanguageAI", frame)

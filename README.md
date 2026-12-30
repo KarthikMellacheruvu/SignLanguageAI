@@ -31,6 +31,13 @@ and visualize 21 landmarks per hand.
 
 ![Hand Detection](assets/screenshots/hand_detection.png)
 
+### Hand Skeleton Visualization
+
+I used tuples, lists, and nested loops to connect the individual green dots, which makes a skeleton like figure on my
+hands. The program now accurately draws connections based on these 21 landmarks (green circles) in real time.
+
+![Hand Skeleton](assets/screenshots/hand_skeleton.png)
+
 ### Development Checklist
 
 - [x] Real-time webcam capture
@@ -38,7 +45,7 @@ and visualize 21 landmarks per hand.
 - [x] Two-hand detection
 - [x] Landmark coordinate extraction
 - [x] Landmark visualization
-- [ ] Hand skeleton visualization
+- [x] Hand skeleton visualization
 - [ ] Training dataset collection
 - [ ] Machine learning classification
 - [ ] Real-time ASL recognition
