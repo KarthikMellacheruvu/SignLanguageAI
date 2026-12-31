@@ -430,3 +430,41 @@ samples for final evaluation.
 One limitation of my current dataset is that all samples
 were collected from a single person. I eventually want
 to evaluate how well my model performs on unfamiliar users.
+
+---
+
+## December 31, 2026
+
+### Milestone 11 — Dataset Preparation and Separation
+
+#### What I Built
+
+I created a Python program called prepare_data.py that uses
+Pandas to inspect and separate my collected dataset
+into development and testing subsets.
+
+#### Why I Implemented This Feature
+
+I wanted to ensure that my machine learning model would
+be evaluated using samples it had never encountered
+during training.
+
+Because consecutive samples from the same recording session
+can be very similar, I decided to separate my dataset by
+recording session instead of randomly distributing samples.
+
+#### Results
+
+| Dataset | Samples | Percentage |
+|---------|---------|------------|
+| Development | 720 | 78.18% |
+| Testing | 201 | 21.82% |
+| Total | 921 | 100% |
+
+#### Limitations
+
+Since all samples were collected from my own hand, the
+results will primarily reflect the model's ability to
+recognize my signs under different recording conditions.
+
+I plan to eventually evaluate the model on unfamiliar users.
