@@ -2,6 +2,15 @@ import pandas as pd
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import accuracy_score
 from sklearn.model_selection import StratifiedGroupKFold
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.svm import SVC
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+import torch
+import torch.nn as nn
+import torch.optim as optim
+from sklearn.preprocessing import LabelEncoder
+
 
 def main():
     dataset_path = "data/processed/development.csv"
@@ -10,6 +19,10 @@ def main():
     X = data.drop(columns=["label", "session_id"])
     y = data["label"]
     groups = data["session_id"]
+
+    encoder = LabelEncoder()
+    encoder.fit(["A", "B", "C", "L", "Y"])
+
     cv = StratifiedGroupKFold(
         n_splits=3,
         shuffle=True,
@@ -47,6 +60,113 @@ def main():
         accuracy = accuracy_score(y_val, predictions)
 
         print(f"KNN Accuracy: {accuracy * 100:.2f}%")
+        rf_model = RandomForestClassifier(
+            n_estimators=100,
+            random_state=42
+        )
+        rf_model.fit(X_train, y_train)
+
+        rf_predictions = rf_model.predict(X_val)
+
+        rf_accuracy = accuracy_score(y_val, rf_predictions)
+
+        print(f"Random Forest Accuracy: {rf_accuracy * 100:.2f}%")
+        # Support Vector Machine
+        svm_model = make_pipeline(
+            StandardScaler(),
+            SVC(kernel="rbf", C=1.0)
+        )
+        svm_model.fit(X_train, y_train)
+        svm_predictions = svm_model.predict(X_val)
+        svm_accuracy = accuracy_score(y_val, svm_predictions)
+        print(f"SVM Accuracy: {svm_accuracy * 100:.2f}%")
+        # Standardize neural network inputs
+        scaler = StandardScaler()
+        X_train_scaled = scaler.fit_transform(X_train)
+        X_val_scaled = scaler.transform(X_val)
+        # Convert features into tensors
+        X_train_tensor = torch.tensor(X_train_scaled, dtype=torch.float32)
+        X_val_tensor = torch.tensor(X_val_scaled, dtype=torch.float32)
+
+        # Convert labels into tensors
+        y_train_tensor = torch.tensor(
+            encoder.transform(y_train), dtype=torch.long
+        )
+
+        y_val_tensor = torch.tensor(
+            encoder.transform(y_val), dtype=torch.long
+        )
+
+        print("Training tensor:", X_train_tensor.shape)
+        print("Validation tensor:", X_val_tensor.shape)
+
+
+        torch.manual_seed(42)
+
+        # Build neural network
+        neural_model = nn.Sequential(
+            nn.Linear(63, 64),
+            nn.ReLU(),
+
+            nn.Linear(64, 32),
+            nn.ReLU(),
+
+            nn.Linear(32, 5)
+        )
+
+        print(neural_model)
+
+        total_parameters = sum(
+            p.numel() for p in neural_model.parameters()
+        )
+
+        print("Trainable parameters:", total_parameters)
+
+        criterion = nn.CrossEntropyLoss()
+
+        optimizer = optim.Adam(
+            neural_model.parameters(),
+            lr=0.001
+        )
+        epochs = 100
+        # Train the neural network
+        neural_model.train()
+
+        for epoch in range(epochs):
+
+            # Clear previous gradients
+            optimizer.zero_grad()
+
+            # Forward propagation
+            outputs = neural_model(X_train_tensor)
+
+            # Calculate prediction error
+            loss = criterion(outputs, y_train_tensor)
+
+            # Backpropagation
+            loss.backward()
+
+            # Update weights and biases
+            optimizer.step()
+
+            # Display progress every 10 epochs
+            if (epoch + 1) % 10 == 0:
+                print(f"Epoch {epoch + 1}/{epochs}, Loss: {loss.item():.4f}")
+
+            # Evaluate the neural network
+        neural_model.eval()
+
+        with torch.no_grad():
+            val_outputs = neural_model(X_val_tensor)
+            nn_predictions = val_outputs.argmax(dim=1)
+
+            correct = (nn_predictions == y_val_tensor).sum().item()
+            total = len(y_val_tensor)
+
+            nn_accuracy = correct / total
+
+        print(f"Neural Network Accuracy: {nn_accuracy * 100:.2f}%")
+        print(f"Correct Predictions: {correct}/{total}")
 
     print("Features:", X.shape)
     print("Labels:", y.shape)

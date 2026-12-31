@@ -528,3 +528,95 @@ can generalize to unfamiliar users and more complex signs.
 I plan to compare KNN against Random Forest, Support Vector
 Machines, and a neural network to determine which algorithm
 provides the best balance of accuracy and efficiency.
+
+---
+
+### Milestone 13 — Comparing Machine Learning Algorithms
+
+#### What I Built
+
+After establishing K-Nearest Neighbors as my baseline model,
+I implemented three additional classification algorithms:
+Random Forest, Support Vector Machine, and a neural network
+using PyTorch.
+
+#### Why I Conducted This Experiment
+
+I wanted to determine whether different machine learning
+algorithms could improve recognition accuracy while using
+the same hand landmark coordinates.
+
+I was also interested in understanding how a neural network
+would perform compared to traditional machine learning
+algorithms.
+
+#### Methodology
+
+I evaluated all four classifiers using the same three
+cross-validation folds to ensure a consistent comparison.
+
+I separated the samples based on recording sessions to
+prevent samples from the same session from appearing in
+both training and validation within a fold.
+
+The models used the following configurations:
+
+- KNN with five nearest neighbors.
+- Random Forest with 100 decision trees.
+- SVM with an RBF kernel and feature standardization.
+- Neural network with two hidden layers, ReLU activation
+  functions, and 100 training epochs per fold.
+
+#### Neural Network Architecture
+
+I built a neural network using PyTorch consisting of:
+
+- 63 input features representing 21 hand landmarks.
+- First hidden layer containing 64 neurons.
+- Second hidden layer containing 32 neurons.
+- Five output neurons representing A, B, C, L, and Y.
+- 6,341 trainable parameters.
+
+I used cross-entropy loss to measure prediction error
+and the Adam optimizer to update the network's weights
+and biases through backpropagation.
+
+#### Results
+
+| Algorithm | Correct Predictions | Validation Accuracy |
+|-----------|---------------------|---------------------|
+| Random Forest | 720/720 | 100.00% |
+| KNN | 718/720 | 99.72% |
+| SVM | 707/720 | 98.19% |
+| Neural Network | 700/720 | 97.22% |
+
+#### Neural Network Training Results
+
+| Fold | Loss at Epoch 10 | Loss at Epoch 100 |
+|------|------------------|-------------------|
+| Fold 1 | 1.3800 | 0.0139 |
+| Fold 2 | 1.3865 | 0.0164 |
+| Fold 3 | 1.3738 | 0.0212 |
+
+#### Observations
+
+Random Forest achieved the highest validation accuracy,
+correctly classifying every validation sample.
+
+One thing I found interesting was that KNN outperformed
+both SVM and the neural network despite being a relatively
+straightforward algorithm.
+
+Although the neural network's training loss consistently
+decreased, it achieved the lowest validation accuracy
+of the four models.
+
+The relatively small dataset and the structure of the
+hand landmark coordinates may have contributed to these
+results.
+#### How I did it
+
+For this part, I used AI-assisted guidance to help with 
+imports and the four algorithms to validate their
+accuracy.
+
