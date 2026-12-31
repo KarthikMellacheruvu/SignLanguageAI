@@ -1,3 +1,6 @@
+import time
+import numpy as np
+from sklearn.metrics import precision_recall_fscore_support
 import pandas as pd
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import accuracy_score
@@ -11,6 +14,51 @@ import torch.nn as nn
 import torch.optim as optim
 from sklearn.preprocessing import LabelEncoder
 
+def benchmark_model(model, X_val, repetitions=100):
+    prediction_times = []
+
+    # Warm up the model
+    model.predict(X_val.iloc[[0]])
+
+    for i in range(repetitions):
+        sample = X_val.iloc[[i % len(X_val)]]
+
+        start_time = time.perf_counter()
+        model.predict(sample)
+        end_time = time.perf_counter()
+
+        prediction_time = (end_time - start_time) * 1000
+        prediction_times.append(prediction_time)
+
+    return np.mean(prediction_times)
+
+def benchmark_neural_network(model, X_val, scaler, repetitions=100):
+    prediction_times = []
+    model.eval()
+
+    with torch.inference_mode():
+        # Warm up the neural network
+        sample = scaler.transform(X_val.iloc[[0]])
+        tensor = torch.tensor(sample, dtype=torch.float32)
+        model(tensor).argmax(dim=1)
+
+        for i in range(repetitions):
+            sample = X_val.iloc[[i % len(X_val)]]
+
+            start_time = time.perf_counter()
+
+            scaled_sample = scaler.transform(sample)
+            tensor = torch.tensor(
+                scaled_sample, dtype=torch.float32
+            )
+            prediction = model(tensor).argmax(dim=1).item()
+
+            end_time = time.perf_counter()
+
+            prediction_time = (end_time - start_time) * 1000
+            prediction_times.append(prediction_time)
+
+    return np.mean(prediction_times)
 
 def main():
     dataset_path = "data/processed/development.csv"
@@ -167,6 +215,21 @@ def main():
 
         print(f"Neural Network Accuracy: {nn_accuracy * 100:.2f}%")
         print(f"Correct Predictions: {correct}/{total}")
+
+        # Benchmark prediction speeds
+        knn_time = benchmark_model(model, X_val)
+        rf_time = benchmark_model(rf_model, X_val)
+        svm_time = benchmark_model(svm_model, X_val)
+
+        nn_time = benchmark_neural_network(
+            neural_model, X_val, scaler
+        )
+
+        print("\n--- Prediction Speeds ---")
+        print(f"KNN: {knn_time:.4f} ms")
+        print(f"Random Forest: {rf_time:.4f} ms")
+        print(f"SVM: {svm_time:.4f} ms")
+        print(f"Neural Network: {nn_time:.4f} ms")
 
     print("Features:", X.shape)
     print("Labels:", y.shape)
