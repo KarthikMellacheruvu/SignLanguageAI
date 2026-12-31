@@ -618,5 +618,71 @@ results.
 
 For this part, I used AI-assisted guidance to help with 
 imports and the four algorithms to validate their
-accuracy.
+accuracy. This part was very hard, and could not be done
+without the use of AI for me, considering that I am still
+intermediate with Python and machine algorithms.
+
+---
+
+### Milestone 14 — Classification Error Analysis and Feature Importance
+
+#### Why I Conducted This Experiment
+
+Although I had already evaluated the accuracy of my models,
+I wanted to understand which letters they struggled to
+recognize and which hand landmarks contributed most to
+their predictions.
+
+#### What I Built
+
+I implemented confusion matrices and classification reports
+to evaluate precision, recall, and F1 scores across all
+four models.
+
+I also extracted feature importance scores from the Random
+Forest classifier and averaged them across the three
+cross-validation folds.
+
+#### Classification Errors
+
+| Model | Incorrect Predictions |
+|-------|----------------------|
+| Random Forest | 0 |
+| KNN | 2 |
+| SVM | 13 |
+| Neural Network | 20 |
+
+#### Feature Importance
+
+| Feature | Landmark | Importance |
+|---------|----------|------------|
+| y20 | Pinky fingertip | 6.20% |
+| y8 | Index fingertip | 5.85% |
+| y7 | Index finger upper joint | 5.13% |
+| y19 | Pinky upper joint | 5.11% |
+| y4 | Thumb tip | 4.86% |
+
+#### Observations
+
+One of the most interesting findings was that 33 out of
+35 incorrect predictions across the four models involved
+the letter Y.
+
+I also discovered that the vertical position of the pinky
+fingertip was the highest-ranked feature in Random Forest.
+
+Since the letter Y involves extending the pinky and thumb,
+I want to investigate whether variations in finger
+positioning contribute to classification errors.
+
+#### What I Learned
+
+I learned that accuracy alone provides limited information
+about a model's behavior.
+
+Confusion matrices helped me identify specific classification
+errors, while feature importance helped me understand which
+coordinates contributed most to the Random Forest's decisions.
+
+
 

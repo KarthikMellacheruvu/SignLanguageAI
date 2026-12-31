@@ -3,7 +3,11 @@ import numpy as np
 from sklearn.metrics import precision_recall_fscore_support
 import pandas as pd
 from sklearn.neighbors import KNeighborsClassifier
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import (
+    accuracy_score,
+    confusion_matrix,
+    classification_report
+)
 from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
@@ -71,6 +75,13 @@ def main():
     encoder = LabelEncoder()
     encoder.fit(["A", "B", "C", "L", "Y"])
 
+    actual_labels = []
+    knn_all_predictions = []
+    rf_all_predictions = []
+    svm_all_predictions = []
+    nn_all_predictions = []
+    feature_importances = []
+
     cv = StratifiedGroupKFold(
         n_splits=3,
         shuffle=True,
@@ -113,6 +124,7 @@ def main():
             random_state=42
         )
         rf_model.fit(X_train, y_train)
+        feature_importances.append(rf_model.feature_importances_)
 
         rf_predictions = rf_model.predict(X_val)
 
@@ -216,6 +228,16 @@ def main():
         print(f"Neural Network Accuracy: {nn_accuracy * 100:.2f}%")
         print(f"Correct Predictions: {correct}/{total}")
 
+        # Store predictions from the current fold
+        actual_labels.extend(y_val.tolist())
+        knn_all_predictions.extend(predictions.tolist())
+        rf_all_predictions.extend(rf_predictions.tolist())
+        svm_all_predictions.extend(svm_predictions.tolist())
+
+        # Convert neural network predictions back into letters
+        nn_letters = encoder.inverse_transform(nn_predictions.numpy())
+        nn_all_predictions.extend(nn_letters.tolist())
+
         # Benchmark prediction speeds
         knn_time = benchmark_model(model, X_val)
         rf_time = benchmark_model(rf_model, X_val)
@@ -231,8 +253,59 @@ def main():
         print(f"SVM: {svm_time:.4f} ms")
         print(f"Neural Network: {nn_time:.4f} ms")
 
+    # Compare classification performance
+    model_predictions = {
+        "KNN": knn_all_predictions,
+        "Random Forest": rf_all_predictions,
+        "SVM": svm_all_predictions,
+        "Neural Network": nn_all_predictions
+    }
+
+    for model_name, model_preds in model_predictions.items():
+        print(f"\n--- {model_name} Evaluation ---")
+
+        matrix = confusion_matrix(
+            actual_labels,
+            model_preds,
+            labels=encoder.classes_
+        )
+
+        print("Confusion Matrix:")
+        print(pd.DataFrame(
+            matrix,
+            index=encoder.classes_,
+            columns=encoder.classes_
+        ))
+
+        print("\nClassification Report:")
+        print(classification_report(
+            actual_labels,
+            model_preds,
+            labels=encoder.classes_,
+            digits=4,
+            zero_division=0
+        ))
+
+    # Average feature importance across all folds
+    average_importance = np.mean(feature_importances, axis=0)
+
+    importance_table = pd.DataFrame({
+        "Feature": X.columns,
+        "Importance": average_importance
+    })
+
+    importance_table = importance_table.sort_values(
+        by="Importance",
+        ascending=False
+    )
+
+    print("\n--- Top 10 Most Important Features ---")
+    print(importance_table.head(10).to_string(index=False))
+
     print("Features:", X.shape)
     print("Labels:", y.shape)
+
+
 
 
 if __name__ == "__main__":
