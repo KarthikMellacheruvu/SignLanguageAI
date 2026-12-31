@@ -369,3 +369,64 @@ Each sample is saved into a CSV file containing 65 values
 
 I successfully recorded three samples of the ASL letter A
 and verified that the coordinate values were stored correctly.
+
+---
+
+### Milestone 10 — Dataset Collection and Validation
+
+#### What I Accomplished
+
+I collected 921 labeled hand samples representing five
+ASL letters: A, B, C, L and Y.
+
+Each sample contains 63 normalized coordinate features,
+resulting in 58,023 numerical feature values.
+
+#### Data Collection Methodology
+
+I collected samples under five different categories of
+conditions:
+
+- Normal hand positioning
+- Different hand orientations
+- Different distances from the webcam
+- Different lighting conditions
+- A combination of these variations
+
+I manually inspected landmark placement before capturing
+samples to reduce the likelihood of recording inaccurate
+hand coordinates.
+
+#### Dataset Validation
+
+With AI-assisted analysis, I evaluated my dataset for
+missing values, duplicate samples, invalid coordinates,
+and normalization errors.
+
+| Validation Metric | Result |
+|-------------------|--------|
+| Total samples | 921 |
+| Missing values | 0 |
+| Exact duplicate samples | 0 |
+| Normalization errors | 0 |
+| Potential anomalous samples | 1 |
+
+#### Observations
+
+One interesting finding was that a sample labeled Y
+contained coordinate patterns similar to samples labeled B.
+
+This made me realize that even manually collected datasets
+can contain unusual observations that require investigation.
+
+#### Training and Testing Preparation
+
+I decided to reserve the final mixed-condition recording
+session for independent testing.
+
+This leaves 720 samples for model development and 201
+samples for final evaluation.
+
+One limitation of my current dataset is that all samples
+were collected from a single person. I eventually want
+to evaluate how well my model performs on unfamiliar users.

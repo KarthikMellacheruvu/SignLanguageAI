@@ -45,6 +45,13 @@ def main():
         current_label = None
         sample_count = 0
         valid_labels = ["A", "B", "C", "L", "Y"]
+        sample_counts = {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "L": 0,
+            "Y": 0
+        }
 
         data_folder = "data/raw"
         os.makedirs(data_folder, exist_ok=True)
@@ -63,6 +70,17 @@ def main():
             with open(dataset_path, "w", newline="") as file:
                 writer = csv.writer(file)
                 writer.writerow(headers)
+
+
+        with open(dataset_path, "r", newline="") as file:
+            reader = csv.reader(file)
+            next(reader, None)
+
+            for row in reader:
+                if row and row[0] in sample_counts:
+                    sample_counts[row[0]] += 1
+
+        print(sample_counts)
 
         base_options = mp.tasks.BaseOptions(model_asset_path = model_path)
         options = mp.tasks.vision.HandLandmarkerOptions(
@@ -120,9 +138,9 @@ def main():
 
                         writer.writerow([current_label, session_id] + normalized)
 
-                    sample_count += 1
+                    sample_counts[current_label] += 1
+                    print(f"Saved {current_label} | {sample_counts[current_label]}/200")
 
-                    print(f"Saved {current_label} | Sample {sample_count}")
             if key == ord('q'):
                 break
 
