@@ -468,3 +468,63 @@ results will primarily reflect the model's ability to
 recognize my signs under different recording conditions.
 
 I plan to eventually evaluate the model on unfamiliar users.
+
+---
+
+### Milestone 12 — Training My First Machine Learning Model
+
+#### What I Built
+
+I trained my first machine learning classifier using the
+K-Nearest Neighbors algorithm to recognize five ASL letters
+from normalized hand landmark coordinates.
+
+#### Why I Chose KNN
+
+I wanted to begin with an algorithm that was relatively
+straightforward to understand and could establish a baseline
+for comparing more complex machine learning models.
+
+KNN classifies unfamiliar samples by identifying similar
+examples within the training dataset.
+
+#### Training Methodology
+
+I implemented three-fold stratified group cross-validation
+using recording session identifiers to prevent samples from
+the same session appearing in both training and validation.
+
+I configured the classifier to use five nearest neighbors.
+
+#### Results
+
+| Fold | Validation Samples | Accuracy |
+|------|-------------------|----------|
+| 1 | 179 | 99.44% |
+| 2 | 361 | 99.72% |
+| 3 | 180 | 100.00% |
+| Overall | 720 | 99.72% |
+
+The classifier correctly predicted 718 out of 720
+validation samples.
+
+#### Observations
+
+Only two samples were incorrectly classified across all
+three validation folds. I want to investigate which letters
+were confused and what caused these errors.
+
+#### Limitations
+
+Although the initial results were promising, all samples
+were collected from my own hand, and the dataset currently
+contains only five relatively distinct letters.
+
+I need to test further to determine whether the model
+can generalize to unfamiliar users and more complex signs.
+
+#### Next Steps
+
+I plan to compare KNN against Random Forest, Support Vector
+Machines, and a neural network to determine which algorithm
+provides the best balance of accuracy and efficiency.
