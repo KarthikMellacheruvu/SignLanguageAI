@@ -3,6 +3,7 @@ import mediapipe as mp
 import csv
 import os
 from main import (detect_hands, draw_landmarks)
+from datetime import datetime
 
 def extract_landmarks(hand):
     features = []
@@ -40,6 +41,29 @@ def main():
         max_hands = 1
         min_confidence = 0.7
         model_path = "hand_landmarker.task"
+
+        current_label = None
+        sample_count = 0
+        valid_labels = ["A", "B", "C", "L", "Y"]
+
+        data_folder = "data/raw"
+        os.makedirs(data_folder, exist_ok=True)
+
+        dataset_path = os.path.join(data_folder, "landmarks.csv")
+        session_id = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+
+        headers = ["label", "session_id"]
+
+        for i in range(21):
+            headers.append(f"x{i}")
+            headers.append(f"y{i}")
+            headers.append(f"z{i}")
+
+        if not os.path.exists(dataset_path):
+            with open(dataset_path, "w", newline="") as file:
+                writer = csv.writer(file)
+                writer.writerow(headers)
+
         base_options = mp.tasks.BaseOptions(model_asset_path = model_path)
         options = mp.tasks.vision.HandLandmarkerOptions(
             base_options = base_options,
@@ -68,13 +92,37 @@ def main():
                 features = extract_landmarks(hand)
                 normalized = normalize_landmarks(features)
 
-                print(normalized[:3])
-                print(len(normalized))
 
             display_frame = cv2.flip(frame, 1)
             cv2.imshow("Data Collection", display_frame)
             key = cv2.waitKey(1) & 0xFF
 
+            if key != 255:
+                pressed_key = chr(key).upper()
+
+                if pressed_key in valid_labels:
+                    current_label = pressed_key
+                    print(f"Selected letter: {current_label}")
+
+            if key == ord(" "):
+                if current_label is None:
+                    print("Select a letter first.")
+
+                elif not result.hand_landmarks:
+                    print("No hand detected.")
+
+
+                else:
+
+                    with open(dataset_path, "a", newline="") as file:
+
+                        writer = csv.writer(file)
+
+                        writer.writerow([current_label, session_id] + normalized)
+
+                    sample_count += 1
+
+                    print(f"Saved {current_label} | Sample {sample_count}")
             if key == ord('q'):
                 break
 

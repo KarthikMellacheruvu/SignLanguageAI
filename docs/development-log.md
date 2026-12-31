@@ -352,3 +352,20 @@ to normalize the scale.
 I verified that each detected hand produced 63 numerical
 features and that the normalized wrist coordinates were
 always (0, 0, 0).
+
+---
+
+### Milestone 9 — Building a Custom Data Collection System
+
+#### What I Built
+
+I implemented a keyboard-controlled data collection system
+that allows me to select an ASL letter and capture its
+corresponding hand landmark coordinates using the space-bar.
+
+Each sample is saved into a CSV file containing 65 values
+
+#### Testing and Results
+
+I successfully recorded three samples of the ASL letter A
+and verified that the coordinate values were stored correctly.
