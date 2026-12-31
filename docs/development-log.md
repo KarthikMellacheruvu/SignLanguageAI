@@ -315,3 +315,40 @@ to 30 FPS.
 
 This experiment was necessary for me to understand how this delay 
 could potentially affect the computer's ability to read the hand signs.
+
+---
+
+### Milestone 8 — Feature Extraction and Coordinate Normalization
+
+#### What I Built
+
+I created a separate Python program called collect_data.py
+that reuses the hand detection functions from my original
+application.
+
+I implemented functions that extract the X, Y, and Z
+coordinates from all 21 hand landmarks, producing 63
+numerical features for each detected hand.
+
+#### Why I Implemented This Feature
+
+I realized that someone could perform the same sign in
+different locations within the webcam frame and produce
+completely different coordinates.
+
+I wanted my machine learning model to focus on the shape
+of the hand while reducing the influence of its position
+and distance from the camera.
+
+#### How It Works
+
+I used the wrist as a reference point and subtracted its
+coordinates from every landmark. I then divided each
+coordinate by the largest absolute coordinate value
+to normalize the scale.
+
+#### Testing and Results
+
+I verified that each detected hand produced 63 numerical
+features and that the normalized wrist coordinates were
+always (0, 0, 0).
