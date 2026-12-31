@@ -684,5 +684,65 @@ Confusion matrices helped me identify specific classification
 errors, while feature importance helped me understand which
 coordinates contributed most to the Random Forest's decisions.
 
+---
 
+### Milestone 15 — Final Model Selection and Testing
+
+#### Model Selection
+
+After comparing four machine learning algorithms, I selected
+Random Forest as my initial classification model due to its
+validation accuracy and relatively low prediction time.
+
+I retrained the classifier using all 720 development samples
+before evaluating it on my reserved testing dataset.
+
+#### Why I Reserved a Testing Dataset
+
+I wanted to determine how well my model would perform
+on samples that had never been used during training
+or model selection.
+
+I reserved an entire recording session containing 201
+samples to reduce the risk of data leakage.
+
+#### Final Results
+
+| Metric | Result |
+|--------|--------|
+| Training Samples | 720 |
+| Testing Samples | 201 |
+| Validation Accuracy | 100.00% |
+| Testing Accuracy | 96.02% |
+| Correct Predictions | 193 |
+| Incorrect Predictions | 8 |
+| Macro F1 Score | 95.96% |
+
+#### Individual Letter Performance
+
+| Letter | Correct Predictions | Recall |
+|--------|---------------------|--------|
+| A | 40/40 | 100% |
+| B | 40/40 | 100% |
+| C | 32/40 | 80% |
+| L | 40/40 | 100% |
+| Y | 41/41 | 100% |
+
+#### Observations
+
+My model achieved 100% validation accuracy but decreased
+to 96.02% accuracy when evaluated on the reserved testing
+dataset.
+
+I found it particularly interesting that all eight incorrect
+predictions occurred when the model classified C as B.
+
+This differed from my earlier cross-validation experiments,
+where Y was involved in most classification errors across
+the four algorithms.
+
+### Next Steps
+I want to save the trained model and integrate it into
+my existing webcam application to begin real-time
+letter recognition.
 

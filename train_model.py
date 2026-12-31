@@ -1,3 +1,5 @@
+import joblib
+import os
 import time
 import numpy as np
 from sklearn.metrics import precision_recall_fscore_support
@@ -305,8 +307,91 @@ def main():
     print("Features:", X.shape)
     print("Labels:", y.shape)
 
+    # Train final Random Forest model
+    final_model = RandomForestClassifier(
+        n_estimators=100,
+        random_state=42
+    )
+
+    final_model.fit(X, y)
+
+    print("\nFinal Random Forest model trained successfully.")
+    print("Training samples:", len(X))
+
+    # Load reserved testing dataset
+    test_data = pd.read_csv("data/processed/testing.csv")
+
+    X_test = test_data.drop(columns=["label", "session_id"])
+    y_test = test_data["label"]
+
+    print("\n--- Testing Dataset ---")
+    print("Testing samples:", len(X_test))
+    print("Testing features:", X_test.shape)
+    print("Letter distribution:")
+    print(y_test.value_counts())
+
+    # Verify recording sessions are separate
+    overlapping_sessions = set(groups) & set(test_data["session_id"])
+
+    print("Overlapping sessions:", overlapping_sessions)
+
+    if overlapping_sessions:
+        raise ValueError("Training and testing sessions overlap.")
+
+    # Evaluate the final model
+    test_predictions = final_model.predict(X_test)
+
+    test_accuracy = accuracy_score(y_test, test_predictions)
+
+    correct_predictions = (test_predictions == y_test).sum()
+    incorrect_predictions = len(y_test) - correct_predictions
+
+    print("\n--- Final Model Evaluation ---")
+    print(f"Testing Accuracy: {test_accuracy * 100:.2f}%")
+    print(f"Correct Predictions: {correct_predictions}")
+    print(f"Incorrect Predictions: {incorrect_predictions}")
+
+    test_matrix = confusion_matrix(
+        y_test,
+        test_predictions,
+        labels=encoder.classes_
+    )
+
+    print("\nFinal Confusion Matrix:")
+    print(pd.DataFrame(
+        test_matrix,
+        index=encoder.classes_,
+        columns=encoder.classes_
+    ))
+
+    print("\nFinal Classification Report:")
+    print(classification_report(
+        y_test,
+        test_predictions,
+        labels=encoder.classes_,
+        digits=4,
+        zero_division=0
+    ))
 
 
+    # Create directory for trained models
+    os.makedirs("models", exist_ok=True)
+
+    # Save the trained Random Forest model
+    model_path = "models/random_forest.joblib"
+    joblib.dump(final_model, model_path)
+
+    print("\nModel saved successfully.")
+    print("Model location:", model_path)
+
+    # Verify that the saved model works
+    loaded_model = joblib.load(model_path)
+    loaded_predictions = loaded_model.predict(X_test)
+
+    if np.array_equal(test_predictions, loaded_predictions):
+        print("Model verification successful.")
+    else:
+        raise ValueError("Saved model predictions do not match.")
 
 if __name__ == "__main__":
     main()

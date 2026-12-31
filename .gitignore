@@ -22,3 +22,5 @@ Thumbs.db
 
 # Pretrained MediaPipe model
 hand_landmarker.task
+
+models/*.joblib
