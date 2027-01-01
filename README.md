@@ -85,9 +85,9 @@ each hand's position.
 - [x] Landmark coordinate extraction
 - [x] Landmark visualization
 - [x] Hand skeleton visualization
-- [ ] Training dataset collection
-- [ ] Machine learning classification
-- [ ] Real-time ASL recognition
+- [X] Training dataset collection
+- [X] Machine learning classification
+- [X] Real-time ASL recognition
 
 # How can it be used?
 
