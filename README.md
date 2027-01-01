@@ -89,7 +89,7 @@ each hand's position.
 - [X] Machine learning classification
 - [X] Real-time ASL recognition
 
-# How can it be used?
+## How can it be used?
 
 One potential application of this project is helping students
 practice ASL independently by providing real-time feedback
@@ -99,21 +99,26 @@ I also want to explore how this technology could be incorporated
 into classrooms as an interactive learning tool for students
 who are beginning to learn ASL.
 
-# My Initiative and Ambition
+## My Initiative and Ambition
 
 I have taken Java courses and I am intermediate when it comes to Java coding, but I wanted to
 challenge myself and do this project in Python. I do have limited experience when it comes to 
 Python and machine learning.
+
 
 ## Technologies I Am Using
 
 | Technology | Purpose |
 |------------|---------|
 | Python | Primary programming language |
-| OpenCV | Real-time webcam processing |
-| MediaPipe | Hand and finger landmark detection |
-| NumPy | Numerical data processing |
-| Scikit-learn | Model training and evaluation |
+| OpenCV | Webcam processing and visualization |
+| MediaPipe | Hand detection and landmark extraction |
+| NumPy | Numerical operations and data processing |
+| Pandas | Dataset organization and preprocessing |
+| Scikit-learn | Machine learning and model evaluation |
+| PyTorch | Neural network development and training |
+| Joblib | Model serialization and loading |
+| Git and GitHub | Version control and documentation |
 
 
 
