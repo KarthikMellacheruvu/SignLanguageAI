@@ -746,3 +746,70 @@ I want to save the trained model and integrate it into
 my existing webcam application to begin real-time
 letter recognition.
 
+---
+
+### Milestone 16 — Real-Time ASL Letter Recognition
+
+#### What I Built
+
+I successfully integrated my trained Random Forest
+classifier into a live webcam application.
+
+The program can now recognize five ASL fingerspelling
+letters (A, B, C, L, and Y) in real time and display
+the predicted letter directly on the webcam feed.
+
+This was the first time I was able to interact with
+a machine learning model I trained using my own dataset.
+
+#### How It Works
+
+I created a separate Python file called recognize.py
+and reused functions from my previous hand tracking
+and data collection programs.
+
+The application performs the following steps for
+each captured frame:
+
+1. Detects a hand using MediaPipe.
+2. Extracts 63 landmark coordinates.
+3. Normalizes the coordinates using the same
+   preprocessing method used during training.
+4. Passes the coordinates into my trained model.
+5. Displays the predicted letter using OpenCV.
+
+#### Challenges I Encountered
+
+During live testing, I noticed that performing the
+letter C with my left hand occasionally resulted
+in the model predicting B.
+
+After reviewing my dataset, I realized that all
+921 samples had been collected using my right hand.
+
+I suspect that differences in hand orientation
+may contribute to this issue.
+
+#### What I Learned
+
+I learned how to save and reload a trained machine
+learning model using Joblib.
+
+I also learned why consistent preprocessing between
+training and real-time prediction is important.
+
+#### Current Limitations
+
+- Recognition is currently limited to five letters.
+- The model was trained exclusively on my right hand.
+- Unsupported gestures are still classified as one
+  of the five known letters.
+- Predictions may fluctuate when transitioning
+  between signs.
+
+#### Next Steps
+
+I want to implement prediction confidence scores,
+improve prediction stability, and support recognition
+using either hand.
+
