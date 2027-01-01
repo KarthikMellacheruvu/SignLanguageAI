@@ -23,6 +23,24 @@ eventually speech.
 I'm starting with individual hand signs and plan to gradually
 explore more complex movements as I improve the system.
 
+## Live Recognition Demo
+
+I trained a Random Forest classifier using hand landmark
+coordinates collected through my webcam.
+
+The current prototype recognizes five ASL fingerspelling
+letters (A, B, C, L, and Y) in real time.
+
+The model achieved 96.02% accuracy on 201 held-out samples
+from a separate recording session.
+
+The current version was trained using my right hand.
+
+The following demonstration shows my trained Random Forest
+classifier recognizing five ASL letters in real time using
+a webcam, MediaPipe, and OpenCV.
+
+
 ### Real-Time Hand Landmark Detection
 
 I have implemented real-time hand detection using MediaPipe
@@ -51,6 +69,7 @@ hands simultaneously and display dynamic labels that follow
 each hand's position.
 
 ![Hand Identification](assets/screenshots/hand_labels.png)
+
 
 ### Development Checklist
 
