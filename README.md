@@ -41,6 +41,12 @@ classifier recognizing five ASL letters in real time using
 a webcam, MediaPipe, and OpenCV.
 
 
+
+https://github.com/user-attachments/assets/d57b5c27-38e3-4c7a-95de-17601fcd1d2f
+
+
+
+
 ### Real-Time Hand Landmark Detection
 
 I have implemented real-time hand detection using MediaPipe
