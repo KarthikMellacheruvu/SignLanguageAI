@@ -91,6 +91,7 @@ each hand's position.
 - [x] Simultaneous dual-hand recognition
 - [x] Handedness normalization
 - [x] Independent prediction stabilization for each hand
+- [x] Confidence-based gesture rejection
 
 ## How can it be used?
 

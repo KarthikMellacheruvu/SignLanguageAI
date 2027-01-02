@@ -1003,3 +1003,61 @@ This experience also helped me understand the importance
 of considering how training data is collected and how
 differences between training and real-world conditions
 can affect model performance.
+
+---
+
+### Milestone 19 — Confidence-Based Gesture Rejection
+
+#### What I Built
+
+I implemented a confidence threshold to reduce incorrect
+predictions when performing unsupported hand gestures.
+
+When the model's confidence falls below the specified
+threshold, the application displays "Unknown" in red.
+
+#### Challenges I Encountered
+
+I initially implemented an 80% confidence threshold based
+on my earlier confidence experiments.
+
+However, I noticed that correctly performed letters were
+sometimes rejected when my hand was positioned at a
+slightly different angle.
+
+I also discovered that majority voting could override
+the confidence threshold using previous predictions.
+
+#### How I Solved Them
+
+I adjusted the prediction logic to enforce the confidence
+threshold before and after majority voting.
+
+I also experimented with lowering the threshold from
+80% to 74% to accommodate natural variations in hand
+positioning.
+
+#### Limitations I Discovered
+
+While testing unsupported gestures, I held up four
+spread fingers with my thumb tucked in.
+
+Despite this gesture differing from the ASL letter B,
+the model classified it as B with 98% confidence.
+
+This demonstrated that confidence-based rejection alone
+cannot reliably distinguish every unsupported gesture.
+
+#### What I Learned
+
+I learned about the trade-off between rejecting valid
+gestures and accepting incorrect predictions.
+
+I also learned that a classifier can produce an
+incorrect prediction with high confidence.
+
+#### Next Steps
+
+I plan to revisit gesture rejection as I expand my
+training dataset and introduce additional letters.
+

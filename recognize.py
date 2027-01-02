@@ -70,6 +70,8 @@ def main():
         return
 
     previous_time = 0
+    #WILL HELP WITH REJECTING UNKNOWN GESTURES
+    confidence_threshold = 74
 
     prediction_histories = {
         "Left": deque(maxlen=7),
@@ -117,18 +119,33 @@ def main():
 
                 confidence = probabilities[best_index] * 100
 
+
+                # Store prediction in history
                 prediction_history.append(prediction)
                 prediction_counts = Counter(prediction_history)
 
-                stable_prediction, vote_count = prediction_counts.most_common(1)[0]
+                stable_prediction, vote_count = (
+                    prediction_counts.most_common(1)[0]
+                )
 
-                if vote_count >= 4:
+                # Reject uncertain gestures
+                if confidence < confidence_threshold:
+                    prediction = "Unknown"
+
+                elif vote_count >= 4:
                     prediction = stable_prediction
-                    confidence = probabilities[
-                                     list(model.classes_).index(prediction)
-                                 ] * 100
+
+                    if prediction != "Unknown":
+                        confidence = probabilities[
+                            list(model.classes_).index(prediction)
+                        ] * 100
+
+                        if confidence < confidence_threshold:
+                            prediction = "Unknown"
+
                 else:
                     prediction = None
+
 
                 label_x = width - 1 - int(
                     max(landmark.x for landmark in hand) * width
@@ -161,7 +178,16 @@ def main():
                 (0, 255, 0)
             )
 
-            if letter is not None:
+            if letter == "Unknown":
+                draw_text(
+                    display_frame,
+                    "Unknown",
+                    (x, y),
+                    0.7,
+                    (0, 0, 255)
+                )
+
+            elif letter is not None:
                 draw_text(
                     display_frame,
                     f"{letter} - {score:.1f}%",
