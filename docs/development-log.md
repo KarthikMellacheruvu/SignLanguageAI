@@ -813,3 +813,94 @@ I want to implement prediction confidence scores,
 improve prediction stability, and support recognition
 using either hand.
 
+---
+
+## January 1, 2027
+
+### Milestone 17 — Prediction Confidence and Stabilization
+
+#### What I Built
+
+I implemented a prediction confidence display that shows
+how strongly my Random Forest classifier favors a particular
+letter.
+
+I also implemented a prediction stabilization system to
+reduce temporary classification errors and improve the
+consistency of real-time recognition.
+
+#### Why I Implemented This
+
+I noticed that when transitioning between different letters,
+the application would occasionally display unintended
+predictions for a fraction of a second.
+
+I also wanted to investigate how the model responded to
+gestures that it had never been trained to recognize.
+
+#### Prediction Confidence Experiment
+
+I performed each supported letter and several unsupported
+gestures using my right hand and recorded the approximate
+confidence scores displayed by the application.
+
+| Gesture | Prediction | Confidence |
+|---------|------------|------------|
+| A | A | 100% |
+| B | B | 100% |
+| C | C | 100% |
+| L | L | 100% |
+| Y | Y | 100% |
+| Peace Sign | B | 70% |
+| Thumbs Up | A | 38% |
+| Open Palm | B | 52% |
+| OK Sign | B | 28% |
+
+#### Observations
+
+All five supported letters received 100% confidence
+during this experiment.
+
+The highest confidence recorded for an unsupported
+gesture was 70%, while the average was 47%.
+
+These results led me to consider experimenting with
+a minimum confidence threshold of 80% to reject
+unrecognized gestures in the future.
+
+Additional testing will be necessary before determining
+whether this threshold is reliable.
+
+#### How I Improved Prediction Stability
+
+I implemented a sliding window using Python's deque
+and Counter data structures.
+
+The program stores the seven most recent predictions
+and determines which letter appears most frequently.
+
+A letter must receive at least four matching predictions
+before being displayed.
+
+The prediction history is cleared whenever the hand
+leaves the camera frame.
+
+#### Results
+
+During live testing, I noticed a significant improvement
+in prediction stability and fewer distracting changes
+between letters.
+
+#### What I Learned
+
+I learned how temporal smoothing and majority voting
+can improve the consistency of real-time classification.
+
+I also learned that a high confidence score does not
+necessarily guarantee a correct prediction.
+
+#### Next Steps
+
+I want to restore simultaneous two-hand tracking,
+implement independent predictions for each hand,
+and investigate handedness normalization.
