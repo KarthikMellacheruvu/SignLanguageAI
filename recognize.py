@@ -1,3 +1,4 @@
+from collections import deque, Counter
 import cv2
 import mediapipe as mp
 import joblib
@@ -15,6 +16,31 @@ from collect_data import (
     normalize_landmarks
 )
 
+#THIS ADDS BLACK BACKGROUNDS TO ALL TEXT DISPLAYED TO ENHANCE VISIBILITY
+def draw_text(frame, text, position, scale, color, thickness=2):
+    font = cv2.FONT_HERSHEY_SIMPLEX
+    x, y = position
+    padding = 5
+
+    (text_width, text_height), baseline = cv2.getTextSize(
+        text, font, scale, thickness
+    )
+
+    # Draw black background
+    cv2.rectangle(
+        frame,
+        (x - padding, y - text_height - padding),
+        (x + text_width + padding, y + baseline + padding),
+        (0, 0, 0),
+        -1
+    )
+
+    # Draw text
+    cv2.putText(
+        frame, text, (x, y), font,
+        scale, color, thickness, cv2.LINE_AA
+    )
+
 def main():
     model = joblib.load("models/random_forest.joblib")
 
@@ -29,7 +55,7 @@ def main():
 
     options = mp.tasks.vision.HandLandmarkerOptions(
         base_options=base_options,
-        num_hands=1,
+        num_hands=2,
         min_hand_detection_confidence=0.7
     )
 
@@ -45,6 +71,11 @@ def main():
 
     previous_time = 0
 
+    prediction_histories = {
+        "Left": deque(maxlen=7),
+        "Right": deque(maxlen=7)
+    }
+
     while True:
         success, frame = camera.read()
 
@@ -55,70 +86,102 @@ def main():
         result = detect_hands(frame, detector)
         prediction = None
 
+        detected_hands = set()
+        hand_results = []
+
         if result.hand_landmarks:
-            hand = result.hand_landmarks[0]
+            for i, hand in enumerate(result.hand_landmarks):
+                handedness = result.handedness[i][0].category_name
+                detected_hands.add(handedness)
 
-            draw_landmarks(frame, hand, width, height)
+                prediction_history = prediction_histories[handedness]
 
-            # Extract and normalize coordinates
-            features = extract_landmarks(hand)
-            normalized_features = normalize_landmarks(features)
+                draw_landmarks(frame, hand, width, height)
 
-            input_data = pd.DataFrame(
-                [normalized_features],
-                columns=model.feature_names_in_
-            )
+                # Extract and normalize coordinates
+                features = extract_landmarks(hand)
+                normalized_features = normalize_landmarks(features)
+                # Convert left-hand coordinates to right-hand orientation
+                if handedness == "Left":
+                    for j in range(0, len(normalized_features), 3):
+                        normalized_features[j] *= -1
 
-            # Calculate prediction probabilities
-            probabilities = model.predict_proba(input_data)[0]
 
-            # Find the highest-scoring letter
-            best_index = probabilities.argmax()
-            prediction = model.classes_[best_index]
+                input_data = pd.DataFrame(
+                    [normalized_features],
+                    columns=model.feature_names_in_
+                )
+                probabilities = model.predict_proba(input_data)[0]
+                best_index = probabilities.argmax()
+                prediction = model.classes_[best_index]
 
-            # Calculate confidence percentage
-            confidence = probabilities[best_index] * 100
+                confidence = probabilities[best_index] * 100
 
+                prediction_history.append(prediction)
+                prediction_counts = Counter(prediction_history)
+
+                stable_prediction, vote_count = prediction_counts.most_common(1)[0]
+
+                if vote_count >= 4:
+                    prediction = stable_prediction
+                    confidence = probabilities[
+                                     list(model.classes_).index(prediction)
+                                 ] * 100
+                else:
+                    prediction = None
+
+                label_x = width - 1 - int(
+                    max(landmark.x for landmark in hand) * width
+                )
+                label_y = int(
+                    min(landmark.y for landmark in hand) * height
+                ) - 20
+
+                label_x = max(10, min(label_x, width - 200))
+                label_y = max(60, label_y)
+
+                hand_results.append(
+                    (handedness, prediction, confidence, label_x, label_y)
+                )
+
+        for side in prediction_histories:
+            if side not in detected_hands:
+                prediction_histories[side].clear()
 
         display_frame = cv2.flip(frame, 1)
-        # Display predicted letter
-        if prediction is not None:
-            cv2.putText(
-                display_frame,
-                f"Letter: {prediction}",
-                (20, 70),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                1.5,
-                (0, 255, 0),
-                3,
-                cv2.LINE_AA
-            )
-            # Display prediction confidence
-            cv2.putText(
-                display_frame,
-                f"Confidence: {confidence:.1f}%",
-                (20, 105),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.8,
-                (255, 255, 255),
-                2,
-                cv2.LINE_AA
-            )
-            # Calculate and display FPS
-            current_time = time.perf_counter()
-            fps = calculate_fps(current_time, previous_time)
-            previous_time = current_time
 
-            cv2.putText(
+        # Display individual hand results
+        for side, letter, score, x, y in hand_results:
+
+            draw_text(
                 display_frame,
-                f"FPS: {int(fps)}",
-                (20, 30),
-                cv2.FONT_HERSHEY_SIMPLEX,
+                side,
+                (x, y - 35),
                 0.7,
-                (0, 255, 255),
-                2,
-                cv2.LINE_AA
+                (0, 255, 0)
             )
+
+            if letter is not None:
+                draw_text(
+                    display_frame,
+                    f"{letter} - {score:.1f}%",
+                    (x, y),
+                    0.7,
+                    (255, 255, 255)
+                )
+
+        # Calculate and display FPS
+        current_time = time.perf_counter()
+        fps = calculate_fps(current_time, previous_time)
+        previous_time = current_time
+
+        draw_text(
+            display_frame,
+            f"FPS: {int(fps)}",
+            (20, 30),
+            0.7,
+            (0, 255, 255)
+        )
         cv2.imshow("SignLanguageAI - Recognition", display_frame)
 
         if cv2.waitKey(1) & 0xFF == ord("q"):

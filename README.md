@@ -88,6 +88,9 @@ each hand's position.
 - [X] Training dataset collection
 - [X] Machine learning classification
 - [X] Real-time ASL recognition
+- [x] Simultaneous dual-hand recognition
+- [x] Handedness normalization
+- [x] Independent prediction stabilization for each hand
 
 ## How can it be used?
 
@@ -143,9 +146,14 @@ ASL is a complete language that involves facial expressions,
 body movements, spatial positioning, and its own grammar.
 
 The initial version of this project will focus on recognizing
-a limited set of isolated signs. In the future, I want to explore dynamic sign recognition,
+a limited set of isolated signs with only my right hand. In the future, I want to explore dynamic sign recognition,
 facial expressions, and the challenges involved in translating
 continuous ASL into English.
+
+I have since implemented handedness normalization to
+support recognition using either hand. However, further
+testing with unfamiliar users and different hand
+orientations is necessary.
 
 ## Development Journal
 

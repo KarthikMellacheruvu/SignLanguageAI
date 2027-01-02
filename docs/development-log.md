@@ -904,3 +904,102 @@ necessarily guarantee a correct prediction.
 I want to restore simultaneous two-hand tracking,
 implement independent predictions for each hand,
 and investigate handedness normalization.
+
+---
+
+### Milestone 18 — Dual-Hand Recognition and Handedness Normalization
+
+#### What I Built
+
+I expanded my real-time recognition application to support
+both hands simultaneously.
+
+Each hand now has its own:
+
+- Hand skeleton and landmark visualization
+- Left or right identification
+- Letter prediction
+- Confidence score
+- Independent prediction history
+
+I also added black backgrounds behind the displayed text
+to improve readability under different lighting conditions.
+
+#### Problem I Encountered
+
+While testing dual-hand recognition, I noticed that my
+model sometimes produced different predictions when I
+performed the same letter with both hands.
+
+For example, when performing the letter C simultaneously
+with both hands, the application produced the following
+results.
+
+| Hand | Predicted Letter | Confidence |
+|------|------------------|------------|
+| Left | B | 67% |
+| Right | C | 89% |
+
+Although I was performing the same gesture, the model
+incorrectly classified my left hand.
+
+![Before Handedness Normalization](../assets/screenshots/handedness_before.png)
+
+#### Investigating the Cause
+
+I remembered that all 921 samples in my original dataset
+had been collected using my right hand.
+
+Although I had already normalized landmark coordinates
+to account for hand position and size, I had not accounted
+for the mirrored geometry between left and right hands.
+
+This meant that the horizontal coordinates of corresponding
+landmarks could have opposite signs depending on which
+hand was performing the gesture.
+
+#### How I Solved It
+
+With AI-assisted guidance, I implemented handedness
+normalization by mathematically reflecting the horizontal
+coordinates of left-hand landmarks.
+
+Since my coordinates were already relative to the wrist,
+I multiplied each normalized X-coordinate by -1 while
+preserving the Y and Z coordinates.
+
+I used this code:
+
+##### Convert left-hand coordinates to right-hand orientation
+    if handedness == "Left":
+        for j in range(0, len(normalized_features), 3):
+            normalized_features[j] *= -1
+
+This transformed the left-hand coordinates into an
+orientation more consistent with my right-hand
+training data.
+
+The transformation was applied only to the numerical
+features passed into the classifier, leaving the webcam
+display unchanged.
+#### Results
+
+After implementing handedness normalization, I repeated
+the experiment and observed that the application correctly
+recognized C using both hands simultaneously.
+
+I was able to address this particular classification
+issue without collecting additional training samples
+or retraining my model.
+
+![After Handedness Normalization](../assets/screenshots/handedness_after.png)
+
+#### What I Learned
+
+I learned how mathematical transformations can be used
+to improve the consistency of machine learning inputs.
+
+This experience also helped me understand the importance
+of considering how training data is collected and how
+differences between training and real-world conditions
+can affect model performance.
